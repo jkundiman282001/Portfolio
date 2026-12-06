@@ -18,6 +18,7 @@ Resolved HTML, CSS, JavaScript, and modal/path bugs across the portfolio site to
 - **Navigation & Utility Controls (`projects/um-org-connect.html`)**: Added missing `#backToTop` button, mobile `#hamburgerBtn`, `#mobileMenu`, and page `<meta name="description">` for parity with the other case study pages.
 
 ### Changed
+- **Project Labeling (`index.html`, `more.html`, `projects.html`, `projects/*.html`)**: Replaced user-facing `"Case Study"` / `"Case Studies"` labels, CTAs, page `<title>`s, and meta descriptions with `"Project"` / `"Projects"` (`View Project`, `Explore Project`, `01 / Project`–`05 / Project`, `Project 01`–`Project 05`).
 - **Badges Section Anchor (`index.html`)**: Renamed the badges section ID from `#art` to `#badges` to align with the restored `Badges` navigation tab.
 - **Responsive Navigation & Mobile Menu (`assets/css/styles.css`)**: Reduced `.nav-links` gap at `<=1024px` (`1.35rem`) and adjusted `.mobile-menu` spacing, font sizing (`clamp(2.1rem, 7vw, 3.2rem)`), and vertical overflow scrolling so all 8 links fit cleanly across viewports.
 
@@ -33,6 +34,8 @@ Resolved HTML, CSS, JavaScript, and modal/path bugs across the portfolio site to
 - **Invalid CSS Property (`assets/css/styles.css`)**: Removed non-standard `group: true;` declaration from `.project-item`.
 
 ### Removed
+- **Future Projects Placeholder Card (`projects.html`)**: Removed the `.add-project-hub-card` ("Add More Projects") container and its associated styles from the Projects hub grid.
+- **Interest Page (`interest.html`, `more.html`, `projects.html`)**: Deleted the placeholder `interest.html` page, removed its card from `more.html`, updated the `.menu-grid` layout to 2 columns (`02 Pages Available`, `"Two pages."`), and re-indexed Projects to `02` (`More / 02`).
 - **Scrolling Marquee Band (`index.html`, `assets/css/styles.css`)**: Removed the `.marquee-band` / `.marquee-track` scrolling text strip below the homepage hero along with its associated CSS styles and `@keyframes marquee` animation.
 
 ### Security
