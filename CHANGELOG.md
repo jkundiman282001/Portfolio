@@ -13,8 +13,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 Resolved HTML, CSS, JavaScript, and modal/path bugs across the portfolio site to establish a clean baseline before starting upcoming project tasks.
 
 ### Added
+- **Full Site Navigation Tabs (`index.html`, `more.html`, `journey.html`, `interest.html`, `projects.html`, `projects/*.html`)**: Restored the full desktop and mobile navigation links (`Home`, `About`, `Projects`, `Skills`, `Certs`, `Badges`, `Contact`, `More`) consistently across all 10 pages.
 - **Datacamp Certification Modal (`index.html`)**: Added `#datacampModal` displaying `AI-Assisted Coding for Developers` (`25.png`) so the Slide 11 CTA works as intended.
 - **Navigation & Utility Controls (`projects/um-org-connect.html`)**: Added missing `#backToTop` button, mobile `#hamburgerBtn`, `#mobileMenu`, and page `<meta name="description">` for parity with the other case study pages.
+
+### Changed
+- **Badges Section Anchor (`index.html`)**: Renamed the badges section ID from `#art` to `#badges` to align with the restored `Badges` navigation tab.
+- **Responsive Navigation & Mobile Menu (`assets/css/styles.css`)**: Reduced `.nav-links` gap at `<=1024px` (`1.35rem`) and adjusted `.mobile-menu` spacing, font sizing (`clamp(2.1rem, 7vw, 3.2rem)`), and vertical overflow scrolling so all 8 links fit cleanly across viewports.
 
 ### Fixed
 - **Subpage Resume Download (`assets/js/script.js`)**: Computed `ASSET_PREFIX` dynamically from `document.currentScript` so `downloadResume()` resolves `assets/docs/ATS Resume Kundiman.pdf` correctly from both root pages and `projects/*.html`.
@@ -26,6 +31,9 @@ Resolved HTML, CSS, JavaScript, and modal/path bugs across the portfolio site to
   - Updated Total Skills counter (`data-val`) from `34` to `37` to match the 4 category totals (`14 + 5 + 15 + 3`), initial cert counter fallback from `01 / 07` to `01 / 11`, and Great Learning thumbnail `alt` text to `Programming Basics`.
   - Guarded particle mouse repulsion against division by zero (`md > 0 && md < 120`).
 - **Invalid CSS Property (`assets/css/styles.css`)**: Removed non-standard `group: true;` declaration from `.project-item`.
+
+### Removed
+- **Scrolling Marquee Band (`index.html`, `assets/css/styles.css`)**: Removed the `.marquee-band` / `.marquee-track` scrolling text strip below the homepage hero along with its associated CSS styles and `@keyframes marquee` animation.
 
 ### Security
 - **External Links (`index.html`)**: Added `rel="noopener noreferrer"` to `target="_blank"` social links in the contact section.
