@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <title>UM Org Connect — Project Case Study | Japhet Kundiman</title>
+  <meta name="description" content="Case study for UM Org Connect — a student organization event management, budgeting, and QR attendance platform by Japhet Kundiman.">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="icon" type="image/png" href="../assets/images/branding/Logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,6 +15,9 @@
 
 <div id="cursor"></div>
 <div id="cursor-ring"></div>
+<button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+  <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"/></svg>
+</button>
 
 <nav id="navbar">
   <a href="../index.html" class="nav-logo">JK<span>.</span></a>
@@ -23,7 +27,14 @@
     <li><a href="../more.html">More</a></li>
   </ul>
   <button class="nav-cta" onclick="downloadResume()">Resume ↓</button>
+  <button class="hamburger" id="hamburgerBtn" onclick="toggleMobileMenu()"><span></span><span></span><span></span></button>
 </nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="../index.html" onclick="closeMobileMenu()">Home</a>
+  <a href="../projects.html" onclick="closeMobileMenu()">Projects</a>
+  <a href="../more.html" onclick="closeMobileMenu()">More</a>
+</div>
 
 <!-- CASE HERO -->
 <section class="case-hero">

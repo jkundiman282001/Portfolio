@@ -7,6 +7,31 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ---
 
+## [Unreleased] - 2026-12-06
+
+### Rationale
+Resolved HTML, CSS, JavaScript, and modal/path bugs across the portfolio site to establish a clean baseline before starting upcoming project tasks.
+
+### Added
+- **Datacamp Certification Modal (`index.html`)**: Added `#datacampModal` displaying `AI-Assisted Coding for Developers` (`25.png`) so the Slide 11 CTA works as intended.
+- **Navigation & Utility Controls (`projects/um-org-connect.html`)**: Added missing `#backToTop` button, mobile `#hamburgerBtn`, `#mobileMenu`, and page `<meta name="description">` for parity with the other case study pages.
+
+### Fixed
+- **Subpage Resume Download (`assets/js/script.js`)**: Computed `ASSET_PREFIX` dynamically from `document.currentScript` so `downloadResume()` resolves `assets/docs/ATS Resume Kundiman.pdf` correctly from both root pages and `projects/*.html`.
+- **Null-Safety & Keyboard Handling (`assets/js/script.js`)**: Added null guards for `#cursor`, `#cursor-ring`, `#navbar`, `#backToTop`, `#mobileMenu`, `#hamburgerBtn`, video modals, and `emailjs`, and ensured pressing `Escape` pauses playing `<video>` elements.
+- **Invisible Stats Strip (`journey.html`)**: Added missing `.stat-item.visible` CSS rule and opacity/transform transition so the 4-stat summary strip reveals on scroll instead of remaining at `opacity: 0`.
+- **HTML & Data Mismatches (`index.html`)**:
+  - Removed stray `-->` text node after the Badges `<script>` block and extra closing `</div>` after `#courseraModal`.
+  - Fixed HackerRank Slide 5 click handlers for `Python Basics` (`19.png`) and `SQL Intermediate` (`20.png`) (previously opened `17.png` and `18.png`).
+  - Updated Total Skills counter (`data-val`) from `34` to `37` to match the 4 category totals (`14 + 5 + 15 + 3`), initial cert counter fallback from `01 / 07` to `01 / 11`, and Great Learning thumbnail `alt` text to `Programming Basics`.
+  - Guarded particle mouse repulsion against division by zero (`md > 0 && md < 120`).
+- **Invalid CSS Property (`assets/css/styles.css`)**: Removed non-standard `group: true;` declaration from `.project-item`.
+
+### Security
+- **External Links (`index.html`)**: Added `rel="noopener noreferrer"` to `target="_blank"` social links in the contact section.
+
+---
+
 ## [Unreleased] - 2026-08-23
 
 ### Added

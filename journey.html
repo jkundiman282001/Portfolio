@@ -112,8 +112,9 @@
       padding: 2rem 2.5rem; text-align: center;
       border-right: 1px solid var(--border);
       opacity: 0; transform: translateY(20px);
-      transition: background 0.3s;
+      transition: opacity 0.6s, transform 0.6s, background 0.3s;
     }
+    .stat-item.visible { opacity: 1; transform: none; }
     .stat-item:last-child { border-right: none; }
     .stat-item:hover { background: rgba(200,241,53,0.03); }
     .stat-num {

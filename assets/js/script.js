@@ -1,3 +1,7 @@
+// ── Asset Path Prefix (handles root vs subpages like projects/*.html) ──
+const _scriptSrc = document.currentScript ? (document.currentScript.getAttribute('src') || '') : '';
+const ASSET_PREFIX = _scriptSrc.startsWith('../') ? '../' : '';
+
 // ── EmailJS Init ──
 (function () {
   if (typeof emailjs !== 'undefined') {
@@ -10,27 +14,30 @@ const cursor = document.getElementById('cursor');
 const cursorRing = document.getElementById('cursor-ring');
 let mouseX = 0, mouseY = 0, ringX = 0, ringY = 0;
 
-document.addEventListener('mousemove', e => {
-  mouseX = e.clientX;
-  mouseY = e.clientY;
-  cursor.style.left = mouseX - 6 + 'px';
-  cursor.style.top = mouseY - 6 + 'px';
-});
+if (cursor && cursorRing) {
+  document.addEventListener('mousemove', e => {
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+    cursor.style.left = mouseX - 6 + 'px';
+    cursor.style.top = mouseY - 6 + 'px';
+  });
 
-function animRing() {
-  ringX += (mouseX - ringX - 20) * 0.12;
-  ringY += (mouseY - ringY - 20) * 0.12;
-  cursorRing.style.left = ringX + 'px';
-  cursorRing.style.top = ringY + 'px';
-  requestAnimationFrame(animRing);
+  function animRing() {
+    ringX += (mouseX - ringX - 20) * 0.12;
+    ringY += (mouseY - ringY - 20) * 0.12;
+    cursorRing.style.left = ringX + 'px';
+    cursorRing.style.top = ringY + 'px';
+    requestAnimationFrame(animRing);
+  }
+  animRing();
 }
-animRing();
 
 // ── Nav scroll ──
 const navbar = document.getElementById('navbar');
+const backToTop = document.getElementById('backToTop');
 window.addEventListener('scroll', () => {
-  navbar.classList.toggle('scrolled', window.scrollY > 50);
-  document.getElementById('backToTop').classList.toggle('show', window.scrollY > 300);
+  if (navbar) navbar.classList.toggle('scrolled', window.scrollY > 50);
+  if (backToTop) backToTop.classList.toggle('show', window.scrollY > 300);
 });
 
 // ── Smooth nav links ──
@@ -48,12 +55,14 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
 function toggleMobileMenu() {
   const menu = document.getElementById('mobileMenu');
   const btn = document.getElementById('hamburgerBtn');
-  menu.classList.toggle('open');
-  btn.classList.toggle('open');
+  if (menu) menu.classList.toggle('open');
+  if (btn) btn.classList.toggle('open');
 }
 function closeMobileMenu() {
-  document.getElementById('mobileMenu').classList.remove('open');
-  document.getElementById('hamburgerBtn').classList.remove('open');
+  const menu = document.getElementById('mobileMenu');
+  const btn = document.getElementById('hamburgerBtn');
+  if (menu) menu.classList.remove('open');
+  if (btn) btn.classList.remove('open');
 }
 
 // ── Typed Text ──
@@ -138,10 +147,13 @@ if (_certView) {
 }
 
 // ── Video Modals ──
-function openVideoModal(id) { document.getElementById(id).classList.add('open'); document.body.style.overflow='hidden'; }
+function openVideoModal(id) {
+  const el = document.getElementById(id);
+  if (el) { el.classList.add('open'); document.body.style.overflow = 'hidden'; }
+}
 function closeVideoModal(id) {
-  document.getElementById(id).classList.remove('open');
-  document.body.style.overflow='';
+  const el = document.getElementById(id);
+  if (el) { el.classList.remove('open'); document.body.style.overflow = ''; }
   document.querySelectorAll('video').forEach(v => { v.pause(); v.currentTime = 0; });
 }
 document.querySelectorAll('.video-modal').forEach(modal => {
@@ -150,7 +162,7 @@ document.querySelectorAll('.video-modal').forEach(modal => {
 // ── Resume Download ──
 function downloadResume() {
   const link = document.createElement('a');
-  link.href = 'assets/docs/ATS Resume Kundiman.pdf';
+  link.href = ASSET_PREFIX + 'assets/docs/ATS Resume Kundiman.pdf';
   link.download = 'Japhet_Kundiman_Resume.pdf';
   document.body.appendChild(link);
   link.click();
@@ -160,6 +172,10 @@ function downloadResume() {
 // ── Contact Form ──
 function handleContactForm(event) {
   event.preventDefault();
+  if (typeof emailjs === 'undefined') {
+    alert('Email service unavailable. Please email japhetkundiman11@gmail.com directly.');
+    return;
+  }
   const btn = event.target.querySelector('button[type="submit"]');
   const orig = btn.textContent;
   btn.textContent = 'Sending...';
@@ -294,6 +310,7 @@ document.addEventListener('keydown', e => {
       m.classList.remove('open');
       document.body.style.overflow = '';
     });
+    document.querySelectorAll('video').forEach(v => { v.pause(); v.currentTime = 0; });
     const cv = document.getElementById('certificateView');
     if (cv) cv.classList.remove('open');
     closeMobileMenu();
