@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Mafia Files — Project | Japhet Kundiman</title>
+  <meta name="description" content="Project overview for Mafia Files — a real-time multiplayer social deduction web game with live WebRTC voice wiretaps, AI bot operatives, and persistent player dossiers by Japhet Kundiman.">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="../assets/images/branding/Logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/styles.css">
+  <link rel="stylesheet" href="project-case.css">
+</head>
+<body>
+
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+<button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+  <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"/></svg>
+</button>
+
+<nav id="navbar">
+  <a href="../index.html" class="nav-logo">JK<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="../index.html">Home</a></li>
+    <li><a href="../index.html#about">About</a></li>
+    <li><a href="../projects.html" class="active">Projects</a></li>
+    <li><a href="../index.html#skills">Skills</a></li>
+    <li><a href="../index.html#certifications">Certs</a></li>
+    <li><a href="../index.html#badges">Badges</a></li>
+    <li><a href="../index.html#contact">Contact</a></li>
+    <li><a href="../more.html">More</a></li>
+  </ul>
+  <button class="nav-cta" onclick="downloadResume()">Resume ↓</button>
+  <button class="hamburger" id="hamburgerBtn" onclick="toggleMobileMenu()"><span></span><span></span><span></span></button>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="../index.html" onclick="closeMobileMenu()">Home</a>
+  <a href="../index.html#about" onclick="closeMobileMenu()">About</a>
+  <a href="../projects.html" onclick="closeMobileMenu()">Projects</a>
+  <a href="../index.html#skills" onclick="closeMobileMenu()">Skills</a>
+  <a href="../index.html#certifications" onclick="closeMobileMenu()">Certs</a>
+  <a href="../index.html#badges" onclick="closeMobileMenu()">Badges</a>
+  <a href="../index.html#contact" onclick="closeMobileMenu()">Contact</a>
+  <a href="../more.html" onclick="closeMobileMenu()">More</a>
+</div>
+
+<!-- ── HERO ──────────────────────────────────────────────────── -->
+<section class="case-hero">
+  <div class="case-hero-inner">
+
+    <a href="../projects.html" class="back-btn">
+      <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16l-4-4m0 0l4-4m-4 4h18"/></svg>
+      Back to Projects Hub
+    </a>
+
+    <div class="case-category">Project 06 // Real-Time Multiplayer Social Deduction</div>
+    <h1 class="case-title">MAFIA FILES</h1>
+    <p class="case-tagline">A live multiplayer social deduction party game wrapped in a classified detective-noir dossier aesthetic — featuring private role channels, real-time WebRTC voice wiretaps, AI bot operatives, and persistent player service records.</p>
+
+    <div class="case-hero-actions">
+      <a href="https://mafia2-gamma.vercel.app/" target="_blank" rel="noopener noreferrer" class="live-demo-btn">
+        Launch Live Site
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 3h7m0 0v7m0-7L10 14M5 5H3v16h16v-2"/></svg>
+      </a>
+    </div>
+
+    <!-- META SPECS -->
+    <div class="specs-grid">
+      <div class="spec-item">
+        <div class="spec-item-label">Role</div>
+        <div class="spec-item-value">Full-Stack Game &amp; Web Developer</div>
+      </div>
+      <div class="spec-item">
+        <div class="spec-item-label">Category</div>
+        <div class="spec-item-value">Real-Time Multiplayer &amp; Voice Party Game</div>
+      </div>
+      <div class="spec-item">
+        <div class="spec-item-label">Tech Stack</div>
+        <div class="spec-item-value">React, WebSockets, LiveKit / WebRTC, Google OAuth</div>
+      </div>
+      <div class="spec-item">
+        <div class="spec-item-label">Deployment</div>
+        <div class="spec-item-value">Vercel (Live Web App)</div>
+      </div>
+    </div>
+
+    <!-- SHOWCASE BANNER -->
+    <div class="showcase-banner">
+      <img src="../assets/images/projects/Mafia (Landing Page).png" alt="Mafia Files — Live Multiplayer Social Deduction Landing Page">
+    </div>
+
+  </div>
+</section>
+
+<!-- ── BODY ──────────────────────────────────────────────────── -->
+<main class="case-body">
+
+  <!-- OVERVIEW -->
+  <section class="section-block">
+    <div class="block-label">// Executive Summary</div>
+    <h2 class="block-title">The Challenge &amp; Vision</h2>
+    <div class="block-text">
+      <p>Playing classic Mafia online with friends usually requires juggling separate voice chat apps, manual host moderation, and fragile room links that lose state between rounds. Many browser party games lack atmospheric identity, integrated voice comms, or flexible solo/small-group bot fill options.</p>
+      <p><strong>Mafia Files</strong> reimagines the game as an interactive classified investigation. Every lobby opens as a Case File with real-time public/private discovery, instant invite links, and shareable 6-character case codes. Once operatives assemble, the platform deals secret dossier cards in private, orchestrates real-time accusations and voting, powers live in-room voice communication via <strong>Wiretap Audio</strong>, and records every match to each player's persistent Operative Dossier.</p>
+    </div>
+  </section>
+
+  <!-- HIGHLIGHT STATS ROW -->
+  <div class="stats-row">
+    <div class="stat-item">
+      <div class="stat-num">LIVE</div>
+      <div class="stat-label">WebRTC Voice Wiretap</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">AI</div>
+      <div class="stat-label">Recruitable Bot Operatives</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">OAuth</div>
+      <div class="stat-label">Google &amp; Credential Auth</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">SYNC</div>
+      <div class="stat-label">Real-Time Room &amp; Voting</div>
+    </div>
+  </div>
+
+  <div class="case-divider"></div>
+
+  <!-- FEATURES -->
+  <section class="section-block">
+    <div class="block-label">// System Modules</div>
+    <h2 class="block-title">Core Capabilities &amp; Architecture</h2>
+    <div class="features-container">
+
+      <div class="feature-card">
+        <div class="feature-icon">🕵️</div>
+        <h3 class="feature-name">Hidden Roles &amp; Private Channels</h3>
+        <p class="feature-desc">Deals secret dossier cards (Mafia, Detective, Doctor, Medium, Citizens) privately to each player while coordinating phase transitions, night actions, open accusations, and real-time ballot votes.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">🎙️</div>
+        <h3 class="feature-name">Lobby Wiretap Live Voice</h3>
+        <p class="feature-desc">Integrated WebRTC and LiveKit audio channels let players debate and bluff directly in the browser with quick keyboard shortcuts for microphone mute (M) and audio toggle (D).</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">🤖</div>
+        <h3 class="feature-name">AI Operative Bots &amp; Host Controls</h3>
+        <p class="feature-desc">Hosts can recruit AI Operative bots to fill open seats, tune custom case parameters, share one-click invite links, and enforce room moderation via a Banned Operatives Registry.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">📂</div>
+        <h3 class="feature-name">Public &amp; Private Case Browser</h3>
+        <p class="feature-desc">Interactive dossier lobby supporting live search by detective alias or case code, public/private filtering, instant room creation, and direct code entry.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">🔐</div>
+        <h3 class="feature-name">Syndicate Identity Verification</h3>
+        <p class="feature-desc">Streamlined authentication modal supporting one-click Google Sign-In (Google Identity Services) alongside traditional email and passcode registration for verified operatives.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">📊</div>
+        <h3 class="feature-name">Operative Dossier &amp; Win Records</h3>
+        <p class="feature-desc">Persistent personnel profiles featuring custom avatar uploads (JPG/PNG/WebP), street alias editing, investigation standing rank, and tracked match stats (Inquiries, Victories, Casualties, Win Rate).</p>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="case-divider"></div>
+
+  <!-- SCREENSHOT GALLERY -->
+  <section class="section-block">
+    <div class="block-label">// Visual Showcase</div>
+    <h2 class="block-title">Application Screenshots</h2>
+    <p class="block-text">Click on any screenshot to inspect the detective-noir interface, voice-enabled game room, lobby browser, and operative dossier in high resolution.</p>
+
+    <div class="gallery-grid">
+
+      <!-- Gallery Item 1 -->
+      <div class="gallery-card">
+        <div class="gallery-thumb-wrap" onclick="openLightbox('../assets/images/projects/Mafia (Landing Page).png', 'Mafia Files — Noir Landing Portal &amp; Live Case File Hub')">
+          <span class="gallery-badge">Landing Portal</span>
+          <img src="../assets/images/projects/Mafia (Landing Page).png" alt="Mafia Files Landing Page">
+          <span class="gallery-zoom-hint">🔍 Expand</span>
+        </div>
+        <div class="gallery-body">
+          <h3 class="gallery-title">Noir Landing &amp; Case Hub</h3>
+          <p class="gallery-desc">Atmospheric detective-noir entry screen pairing bold classified typography with an embedded interactive Case File lobby folder and field manual links.</p>
+        </div>
+      </div>
+
+      <!-- Gallery Item 2 -->
+      <div class="gallery-card">
+        <div class="gallery-thumb-wrap" onclick="openLightbox('../assets/images/projects/Mafia (Public Lobby).png', 'Mafia Files — Searchable Public &amp; Private Case Lobby')">
+          <span class="gallery-badge">Case Browser</span>
+          <img src="../assets/images/projects/Mafia (Public Lobby).png" alt="Mafia Files Public Lobby">
+          <span class="gallery-zoom-hint">🔍 Expand</span>
+        </div>
+        <div class="gallery-body">
+          <h3 class="gallery-title">Public &amp; Private Case Lobby</h3>
+          <p class="gallery-desc">Tactile manila-folder lobby browser supporting detective alias search, public/private room filtering, instant case creation, and direct code entry.</p>
+        </div>
+      </div>
+
+      <!-- Gallery Item 3 -->
+      <div class="gallery-card">
+        <div class="gallery-thumb-wrap" onclick="openLightbox('../assets/images/projects/Mafia (Authentication).png', 'Mafia Files — Syndicate Sign-In with Google OAuth &amp; Credentials')">
+          <span class="gallery-badge">Authentication</span>
+          <img src="../assets/images/projects/Mafia (Authentication).png" alt="Mafia Files Authentication Modal">
+          <span class="gallery-zoom-hint">🔍 Expand</span>
+        </div>
+        <div class="gallery-body">
+          <h3 class="gallery-title">Syndicate Sign-In</h3>
+          <p class="gallery-desc">Themed Identity Verification File modal combining one-click Google OAuth with email and secret passcode sign-in and account registration.</p>
+        </div>
+      </div>
+
+      <!-- Gallery Item 4 -->
+      <div class="gallery-card">
+        <div class="gallery-thumb-wrap" onclick="openLightbox('../assets/images/projects/Mafia (Game Room).png', 'Mafia Files — Live Game Room, Wiretap Voice &amp; Bot Controls')">
+          <span class="gallery-badge">Live Game Room</span>
+          <img src="../assets/images/projects/Mafia (Game Room).png" alt="Mafia Files Game Room">
+          <span class="gallery-zoom-hint">🔍 Expand</span>
+        </div>
+        <div class="gallery-body">
+          <h3 class="gallery-title">Investigation Room &amp; Wiretap</h3>
+          <p class="gallery-desc">Real-time room assembly HUD with shareable case codes, live WebRTC Wiretap Audio mic controls, AI Operative bot recruitment, case settings, and ban moderation.</p>
+        </div>
+      </div>
+
+      <!-- Gallery Item 5 -->
+      <div class="gallery-card">
+        <div class="gallery-thumb-wrap" onclick="openLightbox('../assets/images/projects/Mafia (Profile and Stats).png', 'Mafia Files — Operative Dossier &amp; Persistent Service Record')">
+          <span class="gallery-badge">Profile &amp; Stats</span>
+          <img src="../assets/images/projects/Mafia (Profile and Stats).png" alt="Mafia Files Operative Dossier Profile and Stats">
+          <span class="gallery-zoom-hint">🔍 Expand</span>
+        </div>
+        <div class="gallery-body">
+          <h3 class="gallery-title">Operative Dossier &amp; Record</h3>
+          <p class="gallery-desc">Classified personnel profile displaying custom avatar management, street alias, investigation standing, clearance rate, and persistent win/loss history.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="case-divider"></div>
+
+  <!-- TECH STACK -->
+  <section class="section-block">
+    <div class="block-label">// Engineering</div>
+    <h2 class="block-title">Technology Stack</h2>
+    <div class="tech-table-wrap">
+      <table class="tech-table">
+        <thead>
+          <tr>
+            <th>Layer</th>
+            <th>Technology</th>
+            <th>Description &amp; Purpose</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Frontend Interface</strong></td>
+            <td>React, Vite, Framer Motion, CSS3</td>
+            <td>Responsive detective-noir single-page app with smooth modal transitions, tactile dossier styling, and interactive game HUDs.</td>
+          </tr>
+          <tr>
+            <td><strong>Real-Time Engine</strong></td>
+            <td>WebSockets / Socket.IO</td>
+            <td>Synchronizes lobby rosters, private role assignments, phase timers, open accusations, and live voting across connected players.</td>
+          </tr>
+          <tr>
+            <td><strong>Live Voice Audio</strong></td>
+            <td>WebRTC &amp; LiveKit</td>
+            <td>Powers low-latency in-browser Wiretap Audio channels with instant mute/unmute and audio toggle controls.</td>
+          </tr>
+          <tr>
+            <td><strong>Auth &amp; Persistence</strong></td>
+            <td>Google Identity Services (OAuth) &amp; Database</td>
+            <td>Handles verified player sign-in, avatar uploads, operative aliases, and persistent win/loss service records.</td>
+          </tr>
+          <tr>
+            <td><strong>Deployment</strong></td>
+            <td>Vercel</td>
+            <td>Production edge hosting with fast global delivery at <a href="https://mafia2-gamma.vercel.app/" target="_blank" rel="noopener noreferrer" style="color:var(--acid);text-decoration:underline;">mafia2-gamma.vercel.app</a>.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- FOOTER NAV -->
+  <div class="case-nav">
+    <a href="checkmate-chess.html" class="case-nav-link">
+      <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" width="16"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16l-4-4m0 0l4-4m-4 4h18"/></svg>
+      Previous: Checkmate Chess
+    </a>
+    <a href="um-org-connect.html" class="case-nav-link">
+      Next: UM Org Connect
+      <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" width="16"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+    </a>
+  </div>
+
+</main>
+
+<!-- Lightbox Modal -->
+<div class="image-lightbox" id="imageLightbox" onclick="closeLightbox(event)">
+  <div class="lightbox-content">
+    <button class="lightbox-close" onclick="closeLightboxDirect()">&times;</button>
+    <img src="" alt="Enlarged Preview" id="lightboxImg" class="lightbox-img">
+    <div class="lightbox-caption" id="lightboxCaption"></div>
+  </div>
+</div>
+
+<footer>
+  <div class="foot-brand">JK<span>.</span></div>
+  <div class="foot-meta">© 2025 Japhet Kundiman — All Rights Reserved</div>
+  <div class="available-dot">Available for Work</div>
+</footer>
+
+<script src="../assets/js/script.js"></script>
+<script>
+  function openLightbox(src, caption) {
+    const box = document.getElementById('imageLightbox');
+    const img = document.getElementById('lightboxImg');
+    const cap = document.getElementById('lightboxCaption');
+    if (box && img) {
+      img.src = src;
+      if (cap) cap.textContent = caption || '';
+      box.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+  }
+  function closeLightbox(e) {
+    if (e.target.id === 'imageLightbox') {
+      closeLightboxDirect();
+    }
+  }
+  function closeLightboxDirect() {
+    const box = document.getElementById('imageLightbox');
+    if (box) {
+      box.classList.remove('active');
+      document.body.style.overflow = '';
+    }
+  }
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') closeLightboxDirect();
+  });
+</script>
+</body>
+</html>

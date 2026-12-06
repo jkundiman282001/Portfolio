@@ -124,6 +124,43 @@ body {
   animation: fadeUp 0.8s 0.5s forwards;
 }
 
+.case-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin: -1.8rem 0 3rem;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.58s forwards;
+}
+
+.live-demo-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: 500;
+  color: #04040a;
+  background: var(--acid);
+  border: 1px solid var(--acid);
+  border-radius: 100px;
+  padding: 0.75rem 1.5rem;
+  text-decoration: none;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.live-demo-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px rgba(200,241,53,0.28);
+}
+
+.live-demo-btn svg {
+  width: 15px;
+  height: 15px;
+}
+
 @keyframes fadeUp {
   from { opacity: 0; transform: translateY(18px); }
   to   { opacity: 1; transform: translateY(0); }
